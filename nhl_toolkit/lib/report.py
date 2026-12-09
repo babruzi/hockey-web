@@ -361,16 +361,21 @@ FORM_METRIC_NAMES = ["goal_differential", "goals_for_avg", "goals_against_avg"]
 # than this many goals."
 PUCK_LINE = 1.5
 
-# Default minimum predicted_edge for the picks page's edge filter. Derived
-# from replaying the live policy against the full 1424-game history
-# (last season backfilled in) and sweeping edge thresholds: win rate climbs
-# fairly smoothly from 52.9% (every game) up to 64.2% right around this
-# value, on a still-reasonable 134-game sample -- past it, the sample drops
-# below 60 games and the win rate just bounces around on noise rather than
-# continuing to climb. Not stored in policy.yaml since it's a display
-# filter, not a scoring weight -- changing it doesn't affect which team is
-# picked, just which already-picked games the page highlights by default.
-DEFAULT_MIN_EDGE = 0.9
+# Default minimum predicted_edge for the picks page's edge filter. Originally
+# derived from replaying the live policy against the full 1424-game history
+# (last season backfilled in) and sweeping edge thresholds: win rate climbed
+# fairly smoothly from 52.9% (every game) up to 64.2% right around 0.9, on a
+# still-reasonable 134-game sample. Re-derived for policy_version 2026-10-v8
+# against this season's 318 odds-covered games through 2026-12-08 (the same
+# games policy_backtest.py's LIVE_POLICY_MIN_EDGE already uses): v8's score
+# distribution differs enough from the policy this was last tuned against
+# (v7) that re-sweeping under v8 specifically landed on a different value --
+# 0.6 gives the best win-rate+ROI combination for v8 (66.9% SU, +1.7% ROI,
+# n=154), better than 0.8 (67.0%, -1.1%, n=109) or 0.9 (66.3%, -3.0%, n=95).
+# Still not stored in policy.yaml since it's a display filter, not a scoring
+# weight -- changing it doesn't affect which team is picked, just which
+# already-picked games the page highlights by default.
+DEFAULT_MIN_EDGE = 0.6
 
 # Display-only stake for the Strategy track, reflecting how this is
 # actually being bet rather than the flat $STAKE every market is *graded*
@@ -1103,7 +1108,7 @@ def render_html_report(target_date: str, picks: list[dict]) -> Path:
         selected = ' selected="selected"' if value == DEFAULT_MIN_EDGE else ""
         return f'<option value="{value}"{selected}>{label}</option>'
 
-    edge_options = "\n".join(edge_option(v) for v in (0, 0.5, 0.7, 0.8, DEFAULT_MIN_EDGE, 1.0, 1.2))
+    edge_options = "\n".join(edge_option(v) for v in (0, 0.5, DEFAULT_MIN_EDGE, 0.7, 0.9, 1.0, 1.2))
     controls_html = f"""
 <div class="controls">
 <label for="edge-filter">Minimum edge:</label>

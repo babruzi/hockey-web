@@ -38,14 +38,19 @@ from report import (
 from score import compute_scores, load_policy
 
 # Minimum predicted edge for the live-policy section of record.html.
-# Derived differently from report.py's DEFAULT_MIN_EDGE (0.9, from sweeping
+# Derived differently from report.py's DEFAULT_MIN_EDGE (from sweeping
 # thresholds against the full season-backfilled history, most of which has
-# no odds): this one came from sweeping thresholds against just this
-# season's odds-covered games under the live policy specifically, where
-# 1.0 gave the best combination of win rate (76.2%) and sample size (21
-# games) -- 1.2 had a slightly worse rate on fewer games, lower thresholds
-# had worse rates on more games.
-LIVE_POLICY_MIN_EDGE = 1.0
+# no odds): this one comes from sweeping thresholds against just this
+# season's odds-covered games under the live policy specifically. Originally
+# 1.0, on a 21-game sample (76.2% win rate) back when the live policy was
+# v3. Re-derived for 2026-10-v8 against the same odds-covered games (now
+# 318, through 2026-12-08): 0.6 gives the best win rate+ROI combination for
+# v8 specifically (66.9% SU, +1.7% ROI, n=154) -- v8's score distribution
+# shifted enough from v7's (where 0.8 was briefly the better value, before
+# v8's own noise-reduction changes moved it again) that this needs
+# re-checking on its own each time the live policy's weights change
+# meaningfully, same as report.py's DEFAULT_MIN_EDGE.
+LIVE_POLICY_MIN_EDGE = 0.6
 
 
 def all_policy_versions(conn) -> list[str]:

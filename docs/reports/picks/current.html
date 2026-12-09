@@ -139,13 +139,13 @@ a { color: var(--accent); }
 <select id="edge-filter" onchange="updateEdgeFilter()">
 <option value="0">All games</option>
 <option value="0.5">0.5+</option>
+<option value="0.6" selected="selected">0.6+</option>
 <option value="0.7">0.7+</option>
-<option value="0.8">0.8+</option>
-<option value="0.9" selected="selected">0.9+</option>
+<option value="0.9">0.9+</option>
 <option value="1.0">1+</option>
 <option value="1.2">1.2+</option>
 </select>
-<span class="notes">(hides games below this edge; 0.9+ had the
+<span class="notes">(hides games below this edge; 0.6+ had the
 best win rate with a large-enough sample across the full season history --
 see policy_backtest.py)</span>
 </div>
@@ -160,60 +160,60 @@ see policy_backtest.py)</span>
 </tr>
 </thead>
 <tbody>
-        <tr class="game-odd row-away" data-edge="1.753">
+        <tr class="game-odd row-away" data-edge="1.544">
             <td class="rank" rowspan="2">1</td>
             <td>SJS</td>
             <td>+1.5 -142 (56.3%)</td>
             <td><strong class="pick">O 6.5 +105 (46.8%)</strong></td>
             <td>+180 (34.3%)</td>
-            <td class="edge" rowspan="2">1.753</td>
+            <td class="edge" rowspan="2">1.544</td>
             <td class="edge" rowspan="2"><span class="notes">&mdash;</span></td>
             <td rowspan="2"><span class="notes">&mdash;</span></td>
             <td rowspan="2"><span class="notes">&mdash;</span></td>
             <td rowspan="2"><span class="notes">&mdash;</span></td>
             <td class="notes" rowspan="2">SJS on a back-to-back; SJS: Mason Marchment (LW) - Out; SJS: Kyle Keyser (G) - Injured Reserve</td>
         </tr>
-        <tr class="game-odd row-home" data-edge="1.753">
+        <tr class="game-odd row-home" data-edge="1.544">
             <td class="home-cell"><strong class="pick">LAK</strong></td>
             <td><strong class="pick">-1.5 +120 (43.7%)</strong></td>
             <td>U 6.5 -125 (53.2%)</td>
             <td><strong class="pick">-218 (65.7%)</strong></td>
         </tr>
 
-        <tr class="game-even row-away" data-edge="1.271">
+        <tr class="game-even row-away" data-edge="0.888">
             <td class="rank" rowspan="2">2</td>
             <td>DET</td>
             <td>+1.5 -142 (56.3%)</td>
             <td><strong class="pick">O 5.5 -135 (55.1%)</strong></td>
             <td>+180 (34.3%)</td>
-            <td class="edge" rowspan="2">1.271</td>
+            <td class="edge" rowspan="2">0.888</td>
             <td class="edge" rowspan="2"><span class="notes">&mdash;</span></td>
             <td rowspan="2"><span class="notes">&mdash;</span></td>
             <td rowspan="2"><span class="notes">&mdash;</span></td>
             <td rowspan="2"><span class="notes">&mdash;</span></td>
             <td class="notes" rowspan="2">NJD: Cody Glass (C) - Out; NJD: Evan Rodrigues (C) - Day-To-Day; DET: Michael Rasmussen (C) - Out; DET: Sam Montembeault (G) - Injured Reserve</td>
         </tr>
-        <tr class="game-even row-home" data-edge="1.271">
+        <tr class="game-even row-home" data-edge="0.888">
             <td class="home-cell"><strong class="pick">NJD</strong></td>
             <td><strong class="pick">-1.5 +120 (43.7%)</strong></td>
             <td>U 5.5 +114 (44.9%)</td>
             <td><strong class="pick">-218 (65.7%)</strong></td>
         </tr>
 
-        <tr class="game-odd row-away" data-edge="0.949">
+        <tr class="game-odd row-away" data-edge="0.834">
             <td class="rank" rowspan="2">3</td>
             <td>TOR</td>
             <td><strong class="pick">+1.5 -162 (59.3%)</strong></td>
             <td><strong class="pick">O 5.5 -125 (53.2%)</strong></td>
             <td>+164 (36.3%)</td>
-            <td class="edge" rowspan="2">0.949</td>
+            <td class="edge" rowspan="2">0.834</td>
             <td class="edge" rowspan="2"><span class="notes">&mdash;</span></td>
             <td rowspan="2"><span class="notes">&mdash;</span></td>
             <td rowspan="2"><span class="notes">&mdash;</span></td>
             <td rowspan="2"><strong class="strategy">DAL</strong> <span class="notes">(ML $10)</span></td>
             <td class="notes" rowspan="2">TOR: Oliver Ekman-Larsson (D) - Day-To-Day; TOR: Elvis Merzlikins (G) - Injured Reserve</td>
         </tr>
-        <tr class="game-odd row-home" data-edge="0.949">
+        <tr class="game-odd row-home" data-edge="0.834">
             <td class="home-cell"><strong class="pick">DAL</strong></td>
             <td>-1.5 +136 (40.7%)</td>
             <td>U 5.5 +105 (46.8%)</td>
@@ -259,7 +259,7 @@ agree games have lost money on both legs, and this is the only staking combinati
 that's come out ahead overall) &middot; this is a finite-sample read, not a guaranteed
 system, and may get revised again as more games get graded &middot; the <strong>Minimum
 edge</strong> dropdown above
-the table hides games below a chosen `predicted_edge` -- defaults to 0.9+,
+the table hides games below a chosen `predicted_edge` -- defaults to 0.6+,
 which had the best win rate (64.2%) with a still-reasonable sample (134 games) when the live
 policy was replayed against the full season history; past that the sample gets too thin
 (under 60 games) to trust
@@ -268,7 +268,7 @@ policy was replayed against the full season history; past that the sample gets t
 Paper-trading analysis only, not betting advice. Scores are a config-driven
 weighted heuristic (see policy.yaml), not a prediction guarantee.
 </p>
-<p class="updated">Last updated December 09, 2026 at 06:56 AM EST</p>
+<p class="updated">Last updated December 09, 2026 at 07:35 AM EST</p>
 
 <script>
 function updateEdgeFilter() {
